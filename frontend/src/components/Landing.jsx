@@ -23,11 +23,11 @@ export default function Landing({ email, setEmail, onSendLink, sending, sendErro
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4 md:p-8">
-      <main className="flex flex-col md:flex-row w-full max-w-[900px] min-h-[580px] overflow-hidden rounded-[2rem] shadow-2xl">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4 md:p-8" style={{paddingBottom:'max(1rem, env(safe-area-inset-bottom))'}}>
+      <main className="flex flex-col md:flex-row w-full max-w-[900px] overflow-hidden rounded-[2rem] shadow-2xl">
 
         {/* ── Left hero panel ── */}
-        <div className="relative w-full md:w-1/2 min-h-[260px] md:min-h-full flex flex-col justify-between overflow-hidden p-8 select-none"
+        <div className="relative w-full md:w-1/2 min-h-[200px] md:min-h-full flex flex-col justify-between overflow-hidden p-8 select-none"
              style={{background:'linear-gradient(135deg,#1e1b4b 0%,#312e81 45%,#4c1d95 100%)'}}>
           <span className="absolute top-6  right-12 text-yellow-200 opacity-60 text-2xl">✦</span>
           <span className="absolute top-20 right-6  text-yellow-100 opacity-30 text-sm">✦</span>

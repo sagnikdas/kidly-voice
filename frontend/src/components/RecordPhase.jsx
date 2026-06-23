@@ -378,8 +378,8 @@ function UploadFiles({ onReady }) {
       >
         <input type="file" accept="audio/*" multiple className="hidden" onChange={e => addFiles(e.target.files)} />
         <div className="text-4xl mb-2">📂</div>
-        <p className="text-on-surface font-semibold">Drop audio files here</p>
-        <p className="text-on-surface-variant text-sm mt-1">or click to browse — mp3 · m4a · wav · webm</p>
+        <p className="text-on-surface font-semibold">Tap or drag audio files here</p>
+        <p className="text-on-surface-variant text-sm mt-1">mp3 · m4a · wav · webm</p>
       </label>
 
       {hasSilent && (
@@ -436,16 +436,16 @@ export default function RecordPhase({ sessionId, onBack, onRecordingsReady }) {
   return (
     <div className="min-h-screen bg-background text-on-surface">
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-14 bg-surface border-b border-outline-variant/20">
+      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-6 bg-surface border-b border-outline-variant/20 h-header safe-top">
         <div className="flex items-center gap-2">
-          <button onClick={onBack} className="text-on-surface-variant hover:text-on-surface transition-colors">
+          <button onClick={onBack} className="text-on-surface-variant hover:text-on-surface transition-colors min-h-[44px] flex items-center">
             <span className="material-symbols-outlined">arrow_back_ios_new</span>
           </button>
           <h1 className="text-lg font-bold text-primary-container">Kidly</h1>
         </div>
       </header>
 
-      <main className="pt-20 pb-24 px-6 max-w-[680px] mx-auto flex flex-col items-center">
+      <main className="pt-header pb-24 px-6 max-w-[680px] mx-auto flex flex-col items-center">
         {/* Step indicator */}
         <div className="w-full flex flex-col items-center gap-2 mb-8">
           <span className="text-xs font-bold text-secondary-fixed uppercase tracking-widest">Step 1 of 3</span>
