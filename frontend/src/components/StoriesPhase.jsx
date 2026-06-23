@@ -318,33 +318,39 @@ export default function StoriesPhase({ voiceId, sessionToken, userDisplay, onReR
             </div>
           )}
 
-          {/* Mood picker */}
-          <div className="mb-6 flex gap-2">
-            {MOODS.map((mood, i) => {
-              const count = mood.morals
-                ? STORIES.filter(s => mood.morals.includes(s.moral)).length
-                : STORIES.length
-              const active = activeMood === mood.id
-              return (
-                <button
-                  key={mood.id}
-                  onClick={() => { haptic.select(); setActiveMood(mood.id) }}
-                  className={`flex-1 flex flex-col items-center gap-1 py-3 rounded-2xl transition-all bg-gradient-to-br ${mood.gradient} md-ripple ${
-                    active ? 'ring-2 ring-primary-container scale-[1.03]' : 'opacity-55 hover:opacity-80'
-                  }`}
-                  style={{
-                    animation: `staggerIn 0.35s ease-out ${i * 0.05}s both`,
-                    boxShadow: active
-                      ? '0 0 18px rgba(255,214,0,0.35), 0 4px 12px rgba(0,0,0,0.5)'
-                      : '0 2px 8px rgba(0,0,0,0.4)',
-                  }}
-                >
-                  <span className="text-xl">{mood.emoji}</span>
-                  <span className="text-xs font-bold text-white leading-tight">{mood.label}</span>
-                  <span className="text-[10px] text-white/60">{count}</span>
-                </button>
-              )
-            })}
+          {/* Mood filter — horizontal scroll strip */}
+          <div className="mb-5 -mx-6">
+            <div className="flex gap-2.5 overflow-x-auto no-scrollbar px-6 pb-1">
+              {MOODS.map((mood, i) => {
+                const count = mood.morals
+                  ? STORIES.filter(s => mood.morals.includes(s.moral)).length
+                  : STORIES.length
+                const active = activeMood === mood.id
+                return (
+                  <button
+                    key={mood.id}
+                    onClick={() => { haptic.select(); setActiveMood(mood.id) }}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap shrink-0 font-bold text-sm transition-all md-ripple ${
+                      active
+                        ? 'bg-primary-container text-on-primary-container'
+                        : 'bg-surface-container-high text-on-surface-variant'
+                    }`}
+                    style={{
+                      animation: `staggerIn 0.3s ease-out ${i * 0.05}s both`,
+                      boxShadow: active
+                        ? '0 0 18px rgba(255,214,0,0.4), 0 3px 10px rgba(0,0,0,0.4)'
+                        : '0 2px 8px rgba(0,0,0,0.3)',
+                    }}
+                  >
+                    <span className="text-lg leading-none">{mood.emoji}</span>
+                    <span>{mood.label}</span>
+                    <span className={`text-xs font-normal ${active ? 'text-on-primary-container/60' : 'text-on-surface-variant/50'}`}>
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           {/* Story generation progress */}
@@ -357,8 +363,14 @@ export default function StoriesPhase({ voiceId, sessionToken, userDisplay, onReR
             </div>
           )}
 
+          {/* Section label */}
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Tonight's stories</span>
+            <div className="flex-1 h-px bg-outline-variant/25" />
+          </div>
+
           {/* Stories grid — re-keyed on mood change so cards stagger in on filter switch */}
-          <div key={activeMood} className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+          <div key={activeMood} className="grid grid-cols-2 sm:grid-cols-3 gap-5 mb-4 pb-2">
             {filteredStories.map((story, i) => (
               <StoryCard
                 key={story.key}
@@ -368,6 +380,7 @@ export default function StoriesPhase({ voiceId, sessionToken, userDisplay, onReR
                 isCached={cachedKeys.has(story.key)}
                 onPlayClick={s => { haptic.medium(); handlePlayClick(s) }}
                 isSelected={loadingKey === story.key}
+                index={i}
                 animStyle={{animation: `staggerIn 0.3s ease-out ${i * 0.04}s both`}}
               />
             ))}
